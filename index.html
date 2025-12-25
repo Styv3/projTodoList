@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Notes Todo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true">
+      <span class="orb orb-one"></span>
+      <span class="orb orb-two"></span>
+      <span class="orb orb-three"></span>
+    </div>
+
+    <main class="app">
+      <header class="header">
+        <div class="header-copy">
+          <p class="eyebrow">Focus board</p>
+          <h1>Field Notes Todo</h1>
+          <p class="subtitle">
+            Keep tasks lean, then close the loop. Everything saves locally.
+          </p>
+        </div>
+        <div class="stats-card" aria-live="polite">
+          <div class="stats-row">
+            <div>
+              <p class="stat-label">Total</p>
+              <p class="stat-value" id="count-total">0</p>
+            </div>
+            <div>
+              <p class="stat-label">Active</p>
+              <p class="stat-value" id="count-active">0</p>
+            </div>
+            <div>
+              <p class="stat-label">Done</p>
+              <p class="stat-value" id="count-done">0</p>
+            </div>
+          </div>
+          <div class="progress">
+            <span class="progress-bar" id="progress-bar"></span>
+          </div>
+          <p class="progress-label" id="progress-label">0 percent complete</p>
+        </div>
+      </header>
+
+      <section class="composer">
+        <form id="todo-form" class="composer-form">
+          <label class="field">
+            <span class="field-label">Task</span>
+            <input
+              id="todo-input"
+              type="text"
+              name="task"
+              maxlength="140"
+              placeholder="Add a task..."
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label class="field">
+            <span class="field-label">Priority</span>
+            <select id="priority-select" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter-button is-active" type="button" data-filter="all">
+            All
+          </button>
+          <button class="filter-button" type="button" data-filter="active">
+            Active
+          </button>
+          <button class="filter-button" type="button" data-filter="done">
+            Done
+          </button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="ghost-button" type="button" id="clear-completed">
+            Clear completed
+          </button>
+        </div>
+      </section>
+
+      <section class="list-section">
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="empty-state" id="empty-state">No tasks yet. Add one above.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
